@@ -277,7 +277,7 @@
     width:max-content;max-width:calc(100% - 32px)}
   #toast button{background:transparent;border:none;color:#FFB08F;font-weight:700;font-size:14.5px;padding:6px 8px;cursor:pointer}
 
-  /* ---------- Schede in alto: Mappe / Previsioni navi / Navi di oggi ---------- */
+  /* ---------- Schede in alto: Mappe / Previsioni navi / Navi di oggi / Sicurezza ---------- */
   .tabs{display:flex;margin-top:10px;background:#EFEBDD;border-radius:12px;padding:3px;gap:3px}
   .tab{flex:1 1 auto;min-width:0;padding:8px 6px;border:none;border-radius:9px;background:transparent;font-size:13.5px;font-weight:700;
     color:var(--grigio);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
@@ -390,6 +390,71 @@
   .b-nave{background:#3B5F86;color:#fff}
 
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+
+  /* ---------- Scheda Sicurezza (20/12/2026): norme, rischi per gravita', DPI ---------- */
+  .tab .scudo{flex:none}
+  @media (max-width:389px){ .tab[data-tab="sicurezza"] .tab-testo{display:none} .tab[data-tab="sicurezza"]{flex:0 0 auto;padding:8px 10px} }
+  #pannelloSicurezza{flex:1;overflow-y:auto;overscroll-behavior:contain;background:var(--latte);
+    padding:12px max(16px, env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+  #pannelloSicurezza h2{font-size:17px;margin:22px 0 10px;padding:0 0 6px;border-bottom:2px solid var(--inchiostro);letter-spacing:-.2px}
+  #pannelloSicurezza h2:first-of-type{margin-top:18px}
+  .sc-intro{font-size:14px;margin:0 0 12px;color:var(--inchiostro)}
+  .sc-emerg{background:#FBE9E7;border:2px solid #A61B1B;border-radius:15px;padding:12px 13px;box-shadow:var(--ombra)}
+  .sc-emerg h3{margin:0 0 6px;font-size:16px;color:#8E1616;display:flex;align-items:center;gap:8px}
+  .sc-emerg p{margin:0 0 8px;font-size:14px}
+  .sc-emerg ol{margin:0 0 8px;padding-left:20px;font-size:14px}
+  .sc-emerg li{margin:0 0 4px}
+  .sc-chiama{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:13px;background:#A61B1B;
+    color:#fff;font-weight:800;font-size:17px;text-decoration:none;margin:4px 0 10px}
+  .sc-uomo{background:#fff;border:1.5px solid #E7B7B0;border-radius:12px;padding:9px 11px;font-size:13.5px}
+  .sc-uomo b{color:#8E1616}
+  .sc-dpi{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .sc-dpi li{background:#fff;border:1.5px solid var(--linea);border-radius:13px;padding:9px 11px;display:flex;gap:10px;align-items:flex-start}
+  .sc-dpi .ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--terra)}
+  .sc-dpi b{font-size:14.5px}
+  .sc-dpi small{display:block;font-size:12.5px;color:var(--grigio);line-height:1.35}
+  .sc-quando{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+  .sc-quando.obb{background:#A61B1B;color:#fff}
+  .sc-quando.sem{background:var(--arancio);color:var(--latte)}
+  .sc-quando.ser{background:#EFEBDD;color:var(--inchiostro)}
+  .sc-filtri{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px 4px;scrollbar-width:none}
+  .sc-filtri::-webkit-scrollbar{display:none}
+  .sc-f{flex:none;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;
+    font-size:13.5px;font-weight:700;color:var(--grigio);cursor:pointer;white-space:nowrap}
+  .sc-f.on{border-color:var(--inchiostro);color:var(--inchiostro);box-shadow:inset 0 0 0 1px var(--inchiostro)}
+  .sc-liv{flex:none;width:24px;height:24px;border-radius:7px;display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+  .sc-f .sc-liv{width:20px;height:20px;font-size:11.5px;border-radius:6px}
+  .l1{background:#A61B1B}.l2{background:#D9480F}.l3{background:#B7791F}.l4{background:#3D6A43}
+  .sc-sez{margin:0 0 6px}
+  .sc-sez h3{display:flex;align-items:center;gap:9px;margin:16px 0 4px;font-size:15.5px}
+  .sc-sez > p{margin:0 0 8px;font-size:12.5px;color:var(--grigio)}
+  .sc-r{background:#fff;border:1.5px solid var(--linea);border-left-width:6px;border-radius:13px;margin:0 0 8px;box-shadow:var(--ombra)}
+  .sc-sez[data-g="1"] .sc-r{border-left-color:#A61B1B}
+  .sc-sez[data-g="2"] .sc-r{border-left-color:#D9480F}
+  .sc-sez[data-g="3"] .sc-r{border-left-color:#B7791F}
+  .sc-sez[data-g="4"] .sc-r{border-left-color:#3D6A43}
+  .sc-r summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+  .sc-r summary::-webkit-details-marker{display:none}
+  .sc-r summary .t{flex:1;min-width:0}
+  .sc-r summary b{display:block;font-size:15px;letter-spacing:-.1px}
+  .sc-r summary small{display:block;font-size:13px;color:var(--inchiostro);opacity:.8;line-height:1.35;margin-top:1px}
+  .sc-r summary .fr{flex:none;width:22px;height:22px;margin-top:1px;color:var(--grigio);transition:transform .2s}
+  .sc-r[open] summary .fr{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .sc-r summary .fr{transition:none} }
+  .sc-corpo{padding:0 12px 12px;font-size:14px}
+  .sc-corpo p{margin:0 0 6px}
+  .sc-corpo .et{font-weight:800;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--grigio);display:block;margin:8px 0 2px}
+  .sc-corpo ul{margin:0;padding-left:19px}
+  .sc-corpo li{margin:0 0 5px}
+  .sc-pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--azzurro);
+    border:1px solid var(--azzurro-bordo);margin:2px 4px 0 0}
+  .sc-pill.no{background:#F3F0E6;border-color:var(--linea);color:var(--grigio);font-weight:600}
+  .sc-regole{margin:0;padding-left:20px;font-size:14px}
+  .sc-regole li{margin:0 0 7px}
+  .sc-tutto{display:block;margin:4px 0 0 auto;border:none;background:none;color:var(--arancio-scuro);font-weight:700;font-size:13.5px;cursor:pointer;padding:6px 0}
+  .sc-fonti{margin:22px 0 0;font-size:12px;color:var(--grigio)}
+  .sc-fonti ul{margin:4px 0 0;padding-left:18px}
+  .sc-fonti a{color:var(--grigio)}
 </style>
 </head>
 <body>
@@ -468,6 +533,7 @@
     <button class="tab on" role="tab" aria-selected="true" data-tab="mappe">Mappe</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="navi">Previsioni navi</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="oggi">Navi di oggi<span class="conta" id="contaOggi" hidden></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sicurezza" aria-label="Sicurezza"><svg class="scudo" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v6c0 4.6 3.1 8.2 7.5 9.6 4.4-1.4 7.5-5 7.5-9.6v-6z"/><path d="M12 8v4.5M12 15.6v.4" stroke-linecap="round"/></svg><span class="tab-testo">Sicurezza</span></button>
   </div>
   <div class="filtri" id="filtri" role="group" aria-label="Filtra i terminal">
     <button class="chip on" data-f="tutti">Tutti<span class="n" id="nTutti"></span></button>
@@ -509,6 +575,292 @@
   <button id="vuotoBtn" class="bottone b-secondario" hidden></button>
 </div>
 <div id="pannelloNavi" hidden></div>
+<div id="pannelloSicurezza" hidden>
+  <p class="sc-intro">Le regole comuni per muoversi in porto e salire a bordo, con i rischi in ordine di gravità. <b>Ogni terminal può averne di più severe: i cartelli, il personale del terminal e l'equipaggio valgono più di questa guida.</b> Se dicono di no, è no.</p>
+
+  <section class="sc-emerg" aria-labelledby="scEmT">
+    <h3 id="scEmT"><span class="sc-liv l1" aria-hidden="true">!</span>In caso di emergenza</h3>
+    <a class="sc-chiama" href="tel:112">📞 Chiama il 112</a>
+    <ol>
+      <li>Di' cosa è successo e dove: <b>nome del terminal</b>, banchina e nome della nave.</li>
+      <li>Avvisa subito il <b>personale del terminal</b>: sa da dove far entrare i soccorsi e li guida fino a te.</li>
+      <li>I soccorsi per l'area commerciale di Sampierdarena entrano dal <b>Varco Etiopia</b> (aperto giorno e notte) o dal Varco Albertazzi (dalle 6 alle 24).</li>
+      <li>Se suona un allarme: lascia l'area operativa, segui i percorsi segnalati fino al punto di ritrovo e le indicazioni degli addetti.</li>
+    </ol>
+    <div class="sc-uomo"><b>Uomo in mare:</b> grida «Uomo in mare!», non perderlo mai di vista, lanciagli il salvagente anulare se ce n'è uno vicino, chiama il 112 e il personale del terminal. <b>Non tuffarti.</b></div>
+  </section>
+
+  <h2>Cosa indossare (DPI)</h2>
+  <ul class="sc-dpi">
+    <li><span class="ico" aria-hidden="true">🦺</span><span><b>Gilet o giacca ad alta visibilità</b><span class="sc-quando obb">OBBLIGATORIO</span>
+      <small>Sempre, appena scendi dall'auto. Norma EN ISO 20471: classe 2 di giorno, meglio classe 3 al buio, all'alba, al tramonto e con pioggia. Va indossato sopra tutto, mai coperto da giacca o zaino.</small></span></li>
+    <li><span class="ico" aria-hidden="true">⛑️</span><span><b>Casco</b><span class="sc-quando obb">OBBLIGATORIO</span>
+      <small>In banchina, nelle aree operative e vicino a gru e carichi sospesi: è la regola del Messina (IMT), tienilo così in tutti i terminal. A bordo, dove l'equipaggio lo chiede. Norma EN 397.</small></span></li>
+    <li><span class="ico" aria-hidden="true">🥾</span><span><b>Scarpe antinfortunistiche S3</b><span class="sc-quando sem">SEMPRE</span>
+      <small>Puntale contro schiacciamento, suola antiforo e antiscivolo, tomaia che non fa passare l'acqua. Norma EN ISO 20345. Alcune navi non fanno salire chi non le ha.</small></span></li>
+    <li><span class="ico" aria-hidden="true">🧤</span><span><b>Guanti da lavoro</b><span class="sc-quando ser">QUANDO SERVE</span>
+      <small>Su passerelle fredde o bagnate, vicino a rottami, lamiere e rizzaggi. Norma EN 388.</small></span></li>
+    <li><span class="ico" aria-hidden="true">🥽</span><span><b>Occhiali protettivi</b><span class="sc-quando ser">QUANDO SERVE</span>
+      <small>Ai Rinfuse con polvere o vento, e a bordo se l'equipaggio li chiede. Norma EN 166.</small></span></li>
+    <li><span class="ico" aria-hidden="true">😷</span><span><b>Mascherina FFP2</b><span class="sc-quando ser">QUANDO SERVE</span>
+      <small>Ai Rinfuse durante carico e scarico di carbone, rottami o altri carichi che fanno polvere. Norma EN 149.</small></span></li>
+    <li><span class="ico" aria-hidden="true">🔦</span><span><b>Da avere in tasca</b><span class="sc-quando sem">SEMPRE</span>
+      <small>Documento d'identità (a bordo lo chiedono), telefono carico, torcia di sera, zaino al posto delle borse: le mani devono restare libere.</small></span></li>
+  </ul>
+
+  <h2>I rischi, dal più grave</h2>
+  <div class="sc-filtri" role="group" aria-label="Mostra i rischi per gravità">
+    <button type="button" class="sc-f on" data-g="tutti" aria-pressed="true">Tutti</button>
+    <button type="button" class="sc-f" data-g="1" aria-pressed="false"><span class="sc-liv l1">1</span>Mortale</button>
+    <button type="button" class="sc-f" data-g="2" aria-pressed="false"><span class="sc-liv l2">2</span>Grave</button>
+    <button type="button" class="sc-f" data-g="3" aria-pressed="false"><span class="sc-liv l3">3</span>Medio</button>
+    <button type="button" class="sc-f" data-g="4" aria-pressed="false"><span class="sc-liv l4">4</span>Lieve</button>
+  </div>
+  <button type="button" class="sc-tutto" id="scApri">Apri tutte le schede</button>
+
+  <section class="sc-sez" data-g="1">
+    <h3><span class="sc-liv l1">1</span>Pericolo di morte</h3>
+    <p>Un solo errore può uccidere sul colpo. Nessuna fretta vale questo rischio.</p>
+
+    <details class="sc-r"><summary><span class="t"><b>Investimento da mezzi del terminal</b><small>Cammina solo sui percorsi pedonali e fatti vedere.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Piazzali, banchine, incroci e varchi dei terminal.</p>
+        <span class="et">Perché</span><p>Straddle carrier, reach stacker, ralle e camion sono enormi: chi guida sta in alto e vede poco vicino al mezzo. Fanno spesso retromarcia e cambiano direzione all'improvviso.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Cammina solo sui percorsi pedonali segnati, mai sulle corsie dei mezzi.</li>
+          <li>Non attraversare mentre un mezzo si muove. Prima di passargli davanti cerca lo sguardo di chi guida e aspetta un suo cenno.</li>
+          <li>Non stare mai dietro a un mezzo, né vicino a uno fermo con il motore acceso.</li>
+          <li>Non camminare guardando il telefono e niente auricolari con la musica: devi sentire motori e segnali acustici.</li>
+          <li>Segui il modo di accesso di ogni terminal (vedi «Come ci arrivo» nella mappa): al SECH, per esempio, oltre la sbarra si va solo con lo shuttle del terminal.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Alta visibilità</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Carichi sospesi e gru</b><small>Mai sotto un carico sospeso, nemmeno in auto.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Sotto e vicino alle gru di banchina, tra la gru e la nave, sui binari su cui scorrono le gru.</p>
+        <span class="et">Perché</span><p>Un container pieno può superare le 30 tonnellate. Mentre viene sollevato possono staccarsi e cadere anche i coni di bloccaggio (twistlock) e altri pezzi. Le gru si spostano lungo la banchina sui loro binari.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non fermarti e non passare sotto un carico sospeso: il divieto vale anche per chi è in auto o in cabina.</li>
+          <li>Stai lontano dai binari delle gru e non parcheggiare mai sulle loro vie di corsa.</li>
+          <li>Se una gru si muove, suona o lampeggia, allontanati.</li>
+          <li>Durante carico e scarico raggiungi la passerella solo dal percorso indicato dal terminal o dall'equipaggio.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Casco</span><span class="sc-pill">Alta visibilità</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Caduta in mare o tra nave e banchina</b><small>Lontano dal ciglio; sulla passerella una mano sempre al corrimano.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Bordo della banchina e passerella (scala) della nave.</p>
+        <span class="et">Perché</span><p>Si può cadere in acqua da qualche metro, o nello spazio tra lo scafo e la banchina, dove la nave che si muove schiaccia. D'inverno l'acqua è fredda e risalire da soli è quasi impossibile.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non camminare sul ciglio della banchina e non sederti sul bordo.</li>
+          <li>Sali solo dalla passerella della nave, ben appoggiata, con il corrimano e con la rete di sicurezza tesa sotto.</li>
+          <li>Tieni sempre almeno una mano sul corrimano: le cose vanno nello zaino, non in mano.</li>
+          <li>Rispetta il numero massimo di persone scritto sulla passerella e non saltare tra passerella e banchina.</li>
+          <li>Non salire mai da una scala di corda (biscaglina), né da una passerella storta, che si muove molto o senza rete: chiama l'equipaggio e aspetta.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Scarpe S3</span><span class="sc-pill">Guanti con freddo o pioggia</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Cavi d'ormeggio che si spezzano</b><small>Non scavalcare i cavi e stai lontano dalle bitte.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Vicino alle bitte e ai cavi tesi tra nave e banchina; a bordo, a prua e a poppa, dove ci sono i verricelli.</p>
+        <span class="et">Perché</span><p>Un cavo sintetico che si spezza torna indietro come una frusta, anche oltre il punto a cui è legato: le estremità possono arrivare a 800 km/h. Succede soprattutto durante l'attracco e la partenza, con il vento o quando passano altre navi.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non scavalcare e non passare sotto i cavi d'ormeggio.</li>
+          <li>Non fermarti vicino alle bitte né sulla linea di un cavo teso.</li>
+          <li>Mentre una nave attracca o parte, resta lontano dalla sua prua e dalla sua poppa.</li>
+          <li>A bordo non andare nelle zone di ormeggio a prua e a poppa.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill no">Nessun DPI protegge: conta solo la distanza</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Stive e locali chiusi a bordo</b><small>Non entrare mai, nemmeno se ti invitano.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Stive, cisterne, depositi e locali chiusi della nave, soprattutto con carichi alla rinfusa come carbone o rottami.</p>
+        <span class="et">Perché</span><p>Dentro l'aria può non avere abbastanza ossigeno o contenere gas tossici, anche senza odore. Si perdono i sensi in pochi respiri, e spesso muore anche chi entra per aiutare.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non entrare mai in una stiva o in un locale chiuso.</li>
+          <li>Non sporgerti dentro i boccaporti aperti.</li>
+          <li>Se vedi qualcuno svenuto in uno spazio chiuso non entrare: dai l'allarme all'equipaggio e chiama il 112.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill no">Nessun DPI protegge: non si entra</span>
+      </div></details>
+  </section>
+
+  <section class="sc-sez" data-g="2">
+    <h3><span class="sc-liv l2">2</span>Grave</h3>
+    <p>Ferite serie, fratture, intossicazioni: possono lasciare conseguenze per sempre.</p>
+
+    <details class="sc-r"><summary><span class="t"><b>Merci pericolose</b><small>Stai lontano dai container con le etichette a rombo.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>Piazzali dei container e aree recintate per le merci pericolose.</p>
+        <span class="et">Perché</span><p>I container con le etichette a rombo (codice IMDG) possono contenere sostanze infiammabili, tossiche o corrosive. Una perdita può intossicare o prendere fuoco.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non avvicinarti ai container con le etichette a rombo né alle aree recintate.</li>
+          <li>Se senti odori strani o vedi liquido, fumo o vapore uscire da un container: allontanati mettendoti sopravvento, cioè dalla parte da cui arriva il vento, e avvisa il personale.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill no">Nessun DPI adatto: allontanati</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Incendio ed esplosione</b><small>Niente fumo né fiamme; in emergenza segui gli addetti.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>In porto ci sono carburanti, merci infiammabili e officine; a bordo un incendio si allarga in fretta.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Non fumare e non accendere fiamme. Nei terminal il fumo è vietato vicino alle merci pericolose, nelle officine, nei magazzini, negli uffici e sui mezzi; a bordo si fuma solo dove l'equipaggio lo permette.</li>
+          <li>Se suona un allarme lascia l'area operativa, segui i percorsi segnalati fino al punto di ritrovo e le indicazioni degli addetti all'emergenza.</li>
+          <li>Quando arrivi in un terminal nuovo, chiedi dov'è il punto di ritrovo.</li>
+        </ul>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Vento forte e maltempo</b><small>Con vento forte o allerta meteo rimanda la visita.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>Con raffiche forti i container vuoti possono cadere dalle cataste: il 26 marzo 2026 uno è finito in mare al Genoa Port Terminal (Spinelli). Le passerelle si muovono di più, banchine e ponti diventano scivolosi e con i temporali negli spazi aperti c'è il rischio di fulmini.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Con vento forte, temporale o allerta meteo rimanda la visita.</li>
+          <li>Stai lontano dalle cataste di container, soprattutto da quelle di vuoti.</li>
+          <li>Con pioggia sali e scendi dalla passerella piano, tenendo sempre il corrimano.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Scarpe S3</span><span class="sc-pill">Casco</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Scale e ponti della nave</b><small>Scendi le scale ripide rivolto verso la scala.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Dove</span><p>A bordo: scale ripide e strette, soglie alte delle porte, ponti bagnati o sporchi d'olio, botole, catene e rizzaggi sul ponte.</p>
+        <span class="et">Perché</span><p>Una caduta dalle scale di bordo o sul ponte può causare fratture e traumi alla testa.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Scendi le scale ripide rivolto verso la scala, con una mano sempre sul corrimano.</li>
+          <li>Guarda dove metti i piedi: soglie, ganci, catene e rizzaggi.</li>
+          <li>Non girare per la nave da solo: resta dove ti accompagna l'equipaggio, di solito negli alloggi.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Scarpe S3</span><span class="sc-pill">Casco sul ponte</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>In auto nelle strade del porto</b><small>Piano, quattro frecce dove si usano, niente soste fuori posto.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>Si guida tra camion, ralle e mezzi del terminal, che hanno bisogno di molto spazio e spesso non vedono le auto.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Rispetta segnaletica, sensi di marcia e precedenze; tieni una velocità adatta al traffico e alla visibilità.</li>
+          <li>Non parcheggiare e non fermarti nelle corsie dei gate, nelle aree operative o sulle vie di corsa delle gru.</li>
+          <li>Ai gate spegni il motore durante i controlli e scendi solo se te lo chiedono.</li>
+          <li>Dove si entra in auto (Bettolo, San Giorgio, Messina) tieni accese le quattro frecce.</li>
+          <li>Telefono solo in vivavoce. Moto e scooter non possono entrare nelle aree operative.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Alta visibilità prima di scendere</span>
+      </div></details>
+  </section>
+
+  <section class="sc-sez" data-g="3">
+    <h3><span class="sc-liv l3">3</span>Medio</h3>
+    <p>Ferite o malesseri che di solito passano con le cure.</p>
+
+    <details class="sc-r"><summary><span class="t"><b>Polvere e rottami ai Rinfuse</b><small>Mascherina e occhiali dove c'è polvere.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>La polvere di carbone e di altri carichi irrita occhi e polmoni; i rottami hanno spigoli taglienti.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Stai sopravvento rispetto ai cumuli e alle operazioni di carico.</li>
+          <li>Non camminare sui cumuli e non toccare i rottami.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">FFP2</span><span class="sc-pill">Occhiali</span><span class="sc-pill">Guanti</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Inciampi e scivoloni in banchina</b><small>Cammina, non correre, e guarda per terra.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>Per terra ci sono binari, tombini, buche, macchie d'olio e i cavi elettrici dei container frigo.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Cammina, non correre, e guarda dove metti i piedi.</li>
+          <li>Di sera usa la torcia.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Scarpe S3</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Buio e poca visibilità</b><small>Al buio chi guida ti vede molto meno.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>All'alba, al tramonto, di notte e con pioggia o nebbia i conducenti vedono tardi chi cammina, e il rischio di investimento cresce.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Usa un gilet di classe 3, o comunque con bande riflettenti ampie.</li>
+          <li>Porta una torcia e non entrare nelle zone poco illuminate.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Alta visibilità classe 3</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Rumore</b><small>Non contare sull'udito: guarda sempre intorno.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <span class="et">Perché</span><p>Sotto le gru e vicino ai motori il rumore copre voci, clacson e segnali di retromarcia.</p>
+        <span class="et">Cosa fare</span>
+        <ul>
+          <li>Nelle zone rumorose guardati intorno più spesso e fatti capire a gesti.</li>
+          <li>Non fermarti a lungo vicino a motori e macchinari.</li>
+        </ul>
+      </div></details>
+  </section>
+
+  <section class="sc-sez" data-g="4">
+    <h3><span class="sc-liv l4">4</span>Lieve</h3>
+    <p>Piccoli infortuni e disagi, facili da evitare.</p>
+
+    <details class="sc-r"><summary><span class="t"><b>Tagli e graffi</b><small>Guanti su corrimano rovinati, lamiere e rizzaggi.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <ul>
+          <li>Corrimano, lamiere, rizzaggi e attrezzi di bordo possono avere bave e schegge.</li>
+          <li>Non toccare quello che non serve; usa i guanti dove c'è ruggine o metallo rovinato.</li>
+        </ul>
+        <span class="et">DPI</span><span class="sc-pill">Guanti</span>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Freddo, caldo e sole</b><small>Vestiti a strati, il gilet sempre sopra.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <ul>
+          <li>In banchina non c'è riparo da vento, sole e pioggia.</li>
+          <li>Vestiti a strati e tieni il gilet ad alta visibilità sopra tutto.</li>
+          <li>D'estate porta acqua e cappello e usa la crema solare.</li>
+        </ul>
+      </div></details>
+
+    <details class="sc-r"><summary><span class="t"><b>Fretta e stanchezza</b><small>Meglio perdere una nave che farsi male.</small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="sc-corpo">
+        <ul>
+          <li>Molti incidenti cominciano con una scorciatoia presa di fretta.</li>
+          <li>Non correre per prendere una nave in partenza e fai una pausa se sei stanco.</li>
+        </ul>
+      </div></details>
+  </section>
+
+  <h2>Regole di comportamento</h2>
+  <ul class="sc-regole">
+    <li>Porta sempre un <b>documento d'identità</b>: a bordo lo mostri al marinaio di guardia alla passerella e ti registri, come chiedono le regole di security (codice ISPS).</li>
+    <li>Sali a bordo solo se l'equipaggio ti autorizza, resta dove ti accompagna e scendi quando te lo chiedono.</li>
+    <li>Segui sempre cartelli e indicazioni del terminal e dell'equipaggio, anche quando sono più severi di questa guida.</li>
+    <li>Vai almeno in coppia e fai sapere a qualcuno dove sei.</li>
+    <li>Prima di partire controlla di avere i DPI, il documento e il telefono carico.</li>
+  </ul>
+
+  <div class="sc-fonti">
+    <b>Fonti</b> (controllate il 20/12/2026):
+    <ul>
+      <li>Terminal IMT (Messina), «Riepilogo norme di comportamento ed informativa sui rischi», PG030_M02 rev. 04, 12/10/2021</li>
+      <li>AdSP Mar Ligure Occidentale, Decreto n. 183 del 6/3/2024, procedura di accesso dei mezzi di soccorso, bacino di Genova</li>
+      <li>West P&amp;I, «Snap-Back Zones» (cavi d'ormeggio)</li>
+      <li>IIMS e Britannia P&amp;I, guide alla sicurezza delle passerelle</li>
+      <li>Shipping Italy, 26/3/2026, vento forte e container in mare a Genova</li>
+      <li>Norme dei DPI: EN ISO 20471, EN 397, EN ISO 20345, EN 388, EN 166, EN 149</li>
+    </ul>
+  </div>
+</div>
 <div id="toast" role="status" hidden><span id="toastTesto"></span><button id="toastBtn">Annulla</button></div>
 
 <div id="velo"></div>
@@ -2105,16 +2457,20 @@ window.avviaApp = function(){
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
     });
     var navi = t === "navi" || t === "oggi";           // le due schede con l'elenco delle navi
-    document.getElementById("filtri").hidden = navi;
+    var sic = t === "sicurezza";                         // guida alla sicurezza (20/12/2026)
+    document.getElementById("filtri").hidden = navi || sic;
     document.getElementById("orario").hidden = !navi;
     document.getElementById("pannelloNavi").hidden = !navi;
-    mappaEl.hidden = navi;
-    if(navi){
+    document.getElementById("pannelloSicurezza").hidden = !sic;
+    mappaEl.hidden = navi || sic;
+    if(navi || sic){
       chiudi();
       document.getElementById("giro").hidden = true;
       carosello.hidden = true; vuoto.hidden = true;
-      aggiornaNavi();
-      document.getElementById("pannelloNavi").scrollTop = 0;
+      if(navi){
+        aggiornaNavi();
+        document.getElementById("pannelloNavi").scrollTop = 0;
+      }
     }else{
       aggiornaTutto();
       programmaVista();
@@ -2123,6 +2479,36 @@ window.avviaApp = function(){
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
     b.addEventListener("click", function(){ impostaTab(b.getAttribute("data-tab")); });
   });
+
+  /* Scheda Sicurezza: filtro per gravita' e "Apri tutte le schede" (le schede sono <details>). */
+  (function(){
+    var P = document.getElementById("pannelloSicurezza");
+    var fs = P.querySelectorAll(".sc-f"), sez = P.querySelectorAll(".sc-sez"), apri = document.getElementById("scApri");
+    function mostra(g){
+      Array.prototype.forEach.call(fs, function(b){
+        var on = b.getAttribute("data-g") === g;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      Array.prototype.forEach.call(sez, function(x){ x.hidden = g !== "tutti" && x.getAttribute("data-g") !== g; });
+      aggiornaApri();
+    }
+    function visibili(){
+      return Array.prototype.filter.call(P.querySelectorAll(".sc-r"), function(d){ return !d.closest(".sc-sez").hidden; });
+    }
+    function aggiornaApri(){
+      var v = visibili(), tutteAperte = v.length && v.every(function(d){ return d.open; });
+      apri.textContent = tutteAperte ? "Chiudi tutte le schede" : "Apri tutte le schede";
+    }
+    Array.prototype.forEach.call(fs, function(b){
+      b.addEventListener("click", function(){ mostra(b.getAttribute("data-g")); });
+    });
+    apri.addEventListener("click", function(){
+      var v = visibili(), tutteAperte = v.every(function(d){ return d.open; });
+      v.forEach(function(d){ d.open = !tutteAperte; });
+      aggiornaApri();
+    });
+    Array.prototype.forEach.call(P.querySelectorAll(".sc-r"), function(d){ d.addEventListener("toggle", aggiornaApri); });
+  })();
 
   /* "Ci vado alle": un elenco a quarti d'ora (Mele, 2/11). Il campo orario dell'iPhone ignora il passo di 15 minuti
      e fa scegliere ogni minuto. La prima voce e' l'ora di adesso, usata finche' non si sceglie un orario. */
